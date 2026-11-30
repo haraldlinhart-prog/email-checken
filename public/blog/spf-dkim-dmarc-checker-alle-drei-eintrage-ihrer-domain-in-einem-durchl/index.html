@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen</title>
+<meta name="description" content="Ein SPF DKIM DMARC Checker zeigt, ob Ihre Domain E-Mails sauber authentifiziert. So lesen Sie die Ergebnisse und beheben typische Fehler in den DNS-Einträgen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen">
+<meta property="og:description" content="Ein SPF DKIM DMARC Checker zeigt, ob Ihre Domain E-Mails sauber authentifiziert. So lesen Sie die Ergebnisse und beheben typische Fehler in den DNS-Einträgen.">
+<meta property="og:url" content="https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b0d12932e85b5.11474145.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b0d12932e85b5.11474145.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen","description":"Ein SPF DKIM DMARC Checker zeigt, ob Ihre Domain E-Mails sauber authentifiziert. So lesen Sie die Ergebnisse und beheben typische Fehler in den DNS-Einträgen.","inLanguage":"de","datePublished":"2026-11-30T06:07:16.985Z","dateModified":"2026-11-30T06:07:16.985Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl"},"url":"https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl","image":"https://video.pan21.com/blog-images/img_6b0d12932e85b5.11474145.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen","item":"https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b0d12932e85b5.11474145.jpg" alt="SPF DKIM DMARC Checker: Alle drei Einträge Ihrer Domain in einem Durchlauf prüfen" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Wer E-Mails im Namen einer Domain verschickt, sollte nachweisen können, dass die Nachrichten wirklich von dort stammen. Dafür gibt es drei Standards: SPF, DKIM und DMARC. Ein SPF DKIM DMARC Checker prüft sie gemeinsam, statt dass Sie drei Tools nacheinander bemühen. Dieser Artikel erklärt, was ein solcher Check leistet, wie Sie das Ergebnis lesen und wo die Grenzen liegen.</p>
+
+<h2>Warum alle drei Standards zusammen geprüft werden sollten</h2>
+<p>SPF, DKIM und DMARC sind einzeln nützlich, entfalten ihre Wirkung aber erst im Zusammenspiel. Empfangende Server bewerten, ob eine Nachricht zur Absenderdomain passt. Fehlt ein Baustein oder widersprechen sich die Einstellungen, kann das zu Spam-Einstufung oder Ablehnung führen. Ein kombinierter Check zeigt solche Lücken auf einen Blick.</p>
+
+<h2>Was die drei Standards leisten</h2>
+<h3>SPF: Wer darf senden?</h3>
+<p>Der SPF-Eintrag ist ein TXT-Eintrag im DNS. Er listet die Server und Dienste auf, die für Ihre Domain E-Mails versenden dürfen. Details dazu finden Sie im Beitrag <a href="https://www.email-checken.de/blog/was-ist-spf-der-wichtigste-schutz-fur-ihre-e-mail-domain">Was ist SPF? So schützt der Eintrag Ihre E-Mail-Domain</a>.</p>
+<h3>DKIM: Wurde die Nachricht verändert?</h3>
+<p>Bei DKIM signiert der sendende Server die Nachricht mit einem privaten Schlüssel. Den passenden öffentlichen Schlüssel veröffentlichen Sie im DNS unter einem sogenannten Selector. Der Empfänger kann so prüfen, ob die Signatur stimmt. Eine einfache Erklärung bietet <a href="https://www.email-checken.de/blog/was-ist-dkim-e-mail-authentifizierung-einfach-erklart">Was ist DKIM? E-Mail-Authentifizierung einfach erklärt</a>.</p>
+<h3>DMARC: Was passiert bei Fehlern?</h3>
+<p>DMARC verknüpft SPF und DKIM mit der sichtbaren Absenderadresse und legt eine Richtlinie fest: nichts tun, in Quarantäne verschieben oder ablehnen. Außerdem können Berichte angefordert werden. Mehr dazu lesen Sie unter <a href="https://www.email-checken.de/blog/was-ist-dmarc-so-schutzen-sie-ihre-e-mails-mit-dem-sicherheitsstandard">Was ist DMARC?</a>.</p>
+
+<h2>Was ein kombinierter Checker typischerweise abfragt</h2>
+<p>Sie geben Ihre Domain ein, und das Tool liest die öffentlichen DNS-Einträge aus. Üblicherweise wird geprüft:</p>
+<ul>
+<li>Ist ein SPF-Eintrag vorhanden, und ist er syntaktisch korrekt?</li>
+<li>Gibt es mehrere SPF-Einträge? Das ist ein häufiger Fehler, denn pro Domain soll es nur einen geben.</li>
+<li>Ist die Zahl der DNS-Abfragen im SPF-Eintrag zu hoch? Es gibt ein Limit für verschachtelte Includes.</li>
+<li>Ist unter dem DKIM-Selector ein öffentlicher Schlüssel veröffentlicht und lesbar?</li>
+<li>Existiert ein DMARC-Eintrag unter <em>_dmarc.ihredomain.de</em>, und welche Richtlinie ist gesetzt?</li>
+<li>Ist eine Adresse für Berichte hinterlegt?</li>
+</ul>
+
+<h2>Wichtige Einschränkung: Der DKIM-Selector</h2>
+<p>Bei SPF und DMARC ist der Speicherort im DNS festgelegt. Bei DKIM nicht: Der Selector wählt Ihr Anbieter oder Sie selbst. Ein Checker kann den Schlüssel nur finden, wenn er den Selector kennt oder gängige Namen ausprobiert. Meldet das Tool „kein DKIM gefunden“, kann also auch einfach der Selector unbekannt sein. Den richtigen Namen finden Sie in den Einstellungen Ihres Mail-Anbieters oder im Header einer versendeten Nachricht im Feld <em>DKIM-Signature</em> (Angabe <em>s=</em>).</p>
+
+<h2>Ergebnisse richtig lesen</h2>
+<h3>SPF meldet Fehler</h3>
+<p>Prüfen Sie, ob alle Versanddienste enthalten sind, etwa Newsletter-Tool, Rechnungssoftware oder Ticketsystem. Entfernen Sie Einträge für Dienste, die Sie nicht mehr nutzen. Der Abschluss des Eintrags bestimmt, wie streng nicht gelistete Server behandelt werden.</p>
+<h3>DKIM ist vorhanden, aber ungültig</h3>
+<p>Häufige Ursachen sind beim Kopieren abgeschnittene Schlüssel, überflüssige Leerzeichen oder Anführungszeichen sowie ein falsch geschriebener Host-Name. Manche DNS-Oberflächen hängen die Domain automatisch an, sodass der Name doppelt erscheint.</p>
+<h3>DMARC steht auf p=none</h3>
+<p>Das ist kein Fehler, sondern ein Beobachtungsmodus: Es wird berichtet, aber nichts blockiert. Er eignet sich für den Einstieg. Ob und wann Sie die Richtlinie verschärfen, sollten Sie anhand der Berichte entscheiden, damit legitime Absender nicht versehentlich abgelehnt werden.</p>
+<h3>Alignment beachten</h3>
+<p>DMARC verlangt, dass die Domain, die SPF oder DKIM bestätigt, zur sichtbaren Absenderdomain passt. Ein Check kann „SPF pass“ und „DKIM pass“ anzeigen, und DMARC scheitert trotzdem, weil ein Drittanbieter mit eigener Domain signiert oder versendet. Dann müssen Sie beim Anbieter eine eigene Domain-Signatur einrichten.</p>
+
+<h2>Grenzen eines Online-Checks</h2>
+<ul>
+<li>Der Check sieht nur die öffentlichen DNS-Daten, nicht, ob Ihre Mailserver tatsächlich korrekt signieren.</li>
+<li>DNS-Änderungen werden nicht überall sofort sichtbar, bei frischen Änderungen kann ein altes Ergebnis erscheinen.</li>
+<li>Ein positives Ergebnis garantiert keine Zustellung im Posteingang, denn dabei spielen weitere Faktoren wie Inhalt und Absenderruf eine Rolle.</li>
+</ul>
+<p>Sinnvoll ist deshalb ein Praxistest: Senden Sie eine Testnachricht an ein externes Postfach und sehen Sie sich im Header die Authentifizierungsergebnisse an.</p>
+
+<h2>Wann Sie prüfen sollten</h2>
+<ul>
+<li>Nach der Einrichtung einer neuen Domain oder eines neuen Mail-Anbieters</li>
+<li>Wenn Sie einen weiteren Versanddienst anbinden</li>
+<li>Bei plötzlichen Zustellproblemen oder Rückläufern</li>
+<li>Nach einem Wechsel des DKIM-Schlüssels</li>
+<li>Regelmäßig, damit veraltete Einträge auffallen</li>
+</ul>
+
+<h2>Fazit</h2>
+<p>Ein SPF DKIM DMARC Checker spart Zeit, weil er die drei zusammengehörigen Einträge in einem Durchlauf bewertet und Widersprüche sichtbar macht. Beachten Sie dabei den DKIM-Selector, das Alignment und die Grenzen eines reinen DNS-Checks. So nutzen Sie das Ergebnis als verlässlichen Ausgangspunkt, um Ihre E-Mail-Authentifizierung Schritt für Schritt zu verbessern.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

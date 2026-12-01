@@ -2,8 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.email-checken.de/blog</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.email-checken.de/blog/spf-dkim-dmarc-checker-alle-drei-eintrage-ihrer-domain-in-einem-durchl</loc>

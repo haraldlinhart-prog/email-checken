@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt</title>
+<meta name="description" content="MTA-STS Test erklärt: Was DNS-Eintrag und Policy-Datei enthalten müssen, woran Prüfungen scheitern und wie Sie die Ergebnisse richtig deuten.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt">
+<meta property="og:description" content="MTA-STS Test erklärt: Was DNS-Eintrag und Policy-Datei enthalten müssen, woran Prüfungen scheitern und wie Sie die Ergebnisse richtig deuten.">
+<meta property="og:url" content="https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b0e63cf4c61e4.67535568.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b0e63cf4c61e4.67535568.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt","description":"MTA-STS Test erklärt: Was DNS-Eintrag und Policy-Datei enthalten müssen, woran Prüfungen scheitern und wie Sie die Ergebnisse richtig deuten.","inLanguage":"de","datePublished":"2026-12-01T06:06:09.021Z","dateModified":"2026-12-01T06:06:09.021Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-"},"url":"https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-","image":"https://video.pan21.com/blog-images/img_6b0e63cf4c61e4.67535568.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt","item":"https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b0e63cf4c61e4.67535568.jpg" alt="MTA-STS Test: So erkennen Sie, ob Ihre Domain eingehende Mails wirklich verschlüsselt schützt" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Wer MTA-STS einrichtet, möchte sicherstellen, dass andere Mailserver Nachrichten an die eigene Domain nur verschlüsselt und nur an den richtigen Server zustellen. Ob das tatsächlich funktioniert, zeigt erst ein MTA-STS Test. Dieser Artikel erklärt, was dabei geprüft wird, welche Fehler häufig vorkommen und wie Sie ein Ergebnis einordnen.</p>
+
+<h2>Was MTA-STS überhaupt leistet</h2>
+<p>MTA-STS steht für „Mail Transfer Agent Strict Transport Security“ und ist in RFC 8461 beschrieben. Normalerweise handeln Mailserver Verschlüsselung per STARTTLS aus. Ein Angreifer im Netzwerk kann diese Aushandlung stören und die Verbindung auf unverschlüsselte Übertragung zurückstufen. MTA-STS erlaubt dem Empfänger, öffentlich festzulegen: „Liefere an mich nur mit gültigem TLS-Zertifikat und nur an diese Mailserver.“</p>
+<p>Wichtig: MTA-STS schützt die Zustellung <em>an</em> Ihre Domain. Es betrifft also eingehende Mails und ersetzt weder SPF, DKIM noch DMARC, die andere Aufgaben haben.</p>
+
+<h2>Was ein MTA-STS Test prüft</h2>
+<p>MTA-STS besteht aus zwei Bausteinen, und ein guter Test untersucht beide sowie deren Zusammenspiel.</p>
+<h3>1. Der DNS-TXT-Eintrag</h3>
+<p>Unter <code>_mta-sts.ihredomain.de</code> muss ein TXT-Eintrag stehen. Er enthält die Version (<code>v=STSv1</code>) und eine <code>id</code>. Diese Kennung ändert sich bei jeder Anpassung der Richtlinie, damit sendende Server merken, dass sie die Policy neu abrufen müssen.</p>
+<h3>2. Die Policy-Datei per HTTPS</h3>
+<p>Die eigentliche Richtlinie liegt unter <code>https://mta-sts.ihredomain.de/.well-known/mta-sts.txt</code>. Dafür braucht die Subdomain <code>mta-sts</code> einen eigenen DNS-Eintrag und ein gültiges Zertifikat. Die Datei enthält unter anderem:</p>
+<ul>
+<li><strong>version:</strong> STSv1</li>
+<li><strong>mode:</strong> none, testing oder enforce</li>
+<li><strong>mx:</strong> die zulässigen Mailserver-Namen</li>
+<li><strong>max_age:</strong> wie lange die Richtlinie zwischengespeichert werden darf</li>
+</ul>
+<h3>3. Abgleich mit den MX-Einträgen</h3>
+<p>Die in der Policy genannten Hostnamen müssen zu Ihren tatsächlichen MX-Einträgen passen. Zusätzlich sollte jeder dieser Server ein gültiges, zum Hostnamen passendes Zertifikat vorweisen, das von einer vertrauenswürdigen Stelle ausgestellt ist.</p>
+
+<h2>Häufige Fehlerbilder im Test</h2>
+<ul>
+<li><strong>Policy nicht erreichbar:</strong> Die Subdomain <code>mta-sts</code> hat keinen DNS-Eintrag, oder der Webserver liefert unter dem Pfad einen Fehler.</li>
+<li><strong>Zertifikatsproblem auf der Policy-Domain:</strong> abgelaufen, falscher Name oder unvollständige Zertifikatskette.</li>
+<li><strong>MX-Mismatch:</strong> Nach einem Anbieterwechsel wurde die Policy nicht angepasst, sodass der neue Server dort fehlt. Im Modus enforce können Mails dann abgewiesen oder verzögert werden.</li>
+<li><strong>Zertifikat des Mailservers ungültig:</strong> Selbstsignierte oder abgelaufene Zertifikate sind für MTA-STS nicht akzeptabel.</li>
+<li><strong>Veraltete id:</strong> Die Policy wurde geändert, die <code>id</code> im DNS aber nicht. Sendende Server arbeiten dann eventuell mit der alten Version weiter.</li>
+<li><strong>Falsches Dateiformat:</strong> Die Datei muss als Klartext ausgeliefert werden, mit korrekten Zeilenschlüsseln und ohne Weiterleitung.</li>
+</ul>
+
+<h2>Testing oder enforce – was das Ergebnis bedeutet</h2>
+<p>Im Modus <code>testing</code> melden sendende Server Probleme (sofern TLS-RPT eingerichtet ist), liefern aber trotzdem aus. Im Modus <code>enforce</code> wird bei Verstößen die Zustellung verweigert. Ein sinnvoller Ablauf ist, zunächst mit testing zu starten, die Berichte auszuwerten, und erst danach auf enforce zu wechseln. Ein Test kann Ihnen zeigen, in welchem Modus Ihre Domain gerade läuft, nicht aber, ob alle fremden Absender die Policy tatsächlich beachten. Nicht jeder Mailserver im Internet unterstützt MTA-STS.</p>
+
+<h2>TLS-RPT als Ergänzung</h2>
+<p>Ein einmaliger Test ist eine Momentaufnahme. Mit einem TLS-RPT-Eintrag (<code>_smtp._tls.ihredomain.de</code>) erhalten Sie laufend Berichte darüber, ob und warum TLS-Verbindungen zu Ihrer Domain scheitern. So fallen Zertifikatsprobleme auf, bevor Mails betroffen sind.</p>
+
+<h2>Schritt für Schritt: Eigenen MTA-STS Test durchführen</h2>
+<ol>
+<li>Domain in ein Prüftool eingeben, etwa den Check auf email-checken.de.</li>
+<li>Prüfen, ob der TXT-Eintrag gefunden und die <code>id</code> angezeigt wird.</li>
+<li>Kontrollieren, ob die Policy-Datei abrufbar ist und der Modus Ihren Erwartungen entspricht.</li>
+<li>MX-Liste der Policy mit den echten MX-Einträgen vergleichen.</li>
+<li>Zertifikate der Mailserver und der Policy-Subdomain auf Gültigkeit und Ablaufdatum ansehen.</li>
+<li>Nach jeder Änderung an Mailanbieter, Zertifikaten oder MX-Einträgen den Test wiederholen.</li>
+</ol>
+<p>Wenn der MTA-STS Test unauffällig ist, Sie aber trotzdem Zustellprobleme beobachten, lohnt ein Blick auf die Serverseite. Wie Sie SMTP-Konfiguration und Erreichbarkeit gezielt kontrollieren, beschreibt unser Beitrag zum <a href="https://www.email-checken.de/blog/mail-server-test-funktionalitat-und-konfiguration-ihres-smtp-servers-g">Mail Server Test</a>.</p>
+
+<h2>Grenzen eines Online-Tests</h2>
+<p>Ein Online-Tool prüft von außen und sieht das, was auch andere Server sehen. Es kann Konfigurationsfehler aufdecken, ersetzt aber keine Beobachtung im laufenden Betrieb. Außerdem speichern sendende Server Policies zwischen: Eine Korrektur wirkt daher nicht zwingend überall sofort. Wer Mailserver bei einem Anbieter betreibt, sollte zudem klären, ob dieser Zertifikate und Policy-Hosting selbst übernimmt oder ob das in Ihrer Verantwortung liegt.</p>
+
+<h2>Fazit</h2>
+<p>Ein MTA-STS Test lohnt sich, weil kleine Fehler wie ein vergessener MX-Eintrag, eine abgelaufene Zertifikatskette oder eine nicht aktualisierte <code>id</code> den gewünschten Schutz aushebeln oder im Modus enforce sogar Zustellungen behindern können. Starten Sie mit testing, werten Sie TLS-Berichte aus und prüfen Sie die Domain nach jeder Änderung erneut.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

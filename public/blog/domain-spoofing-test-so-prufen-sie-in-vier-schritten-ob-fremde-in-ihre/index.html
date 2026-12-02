@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können</title>
+<meta name="description" content="Domain Spoofing Test in der Praxis: SPF, DKIM und DMARC prüfen, Testmail mit gefälschtem Absender senden, Header deuten und mit p=reject gegensteuern.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/domain-spoofing-test-so-prufen-sie-in-vier-schritten-ob-fremde-in-ihre">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können">
+<meta property="og:description" content="Domain Spoofing Test in der Praxis: SPF, DKIM und DMARC prüfen, Testmail mit gefälschtem Absender senden, Header deuten und mit p=reject gegensteuern.">
+<meta property="og:url" content="https://www.email-checken.de/blog/domain-spoofing-test-so-prufen-sie-in-vier-schritten-ob-fremde-in-ihre">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b0fb58f7a57e4.55316216.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b0fb58f7a57e4.55316216.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können","description":"Domain Spoofing Test in der Praxis: SPF, DKIM und DMARC prüfen, Testmail mit gefälschtem Absender senden, Header deuten und mit p=reject gegensteuern.","inLanguage":"de","datePublished":"2026-12-02T06:07:14.822Z","dateModified":"2026-12-02T06:07:14.822Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/domain-spoofing-test-so-prufen-sie-in-vier-schritten-ob-fremde-in-ihre"},"url":"https://www.email-checken.de/blog/domain-spoofing-test-so-prufen-sie-in-vier-schritten-ob-fremde-in-ihre","image":"https://video.pan21.com/blog-images/img_6b0fb58f7a57e4.55316216.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können","item":"https://www.email-checken.de/blog/domain-spoofing-test-so-prufen-sie-in-vier-schritten-ob-fremde-in-ihre"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b0fb58f7a57e4.55316216.jpg" alt="Domain Spoofing Test: So prüfen Sie in vier Schritten, ob Fremde in Ihrem Namen mailen können" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Beim Domain Spoofing verwenden Angreifer Ihre Absenderadresse, ohne dass sie Zugriff auf Ihr Postfach haben. Das Mail-Protokoll SMTP prüft von sich aus nicht, ob der angezeigte Absender stimmt. Ob Ihre Domain geschützt ist, entscheiden allein Ihre DNS-Einträge. Diese Anleitung zeigt, wie Sie das selbst testen und die Ergebnisse einordnen.</p>
+
+<h2>Was ein Domain Spoofing Test klärt</h2>
+<p>Der Test beantwortet eine konkrete Frage: Würde ein Empfangsserver eine Mail mit Ihrer Domain als Absender, die nicht von Ihren Servern stammt, annehmen, in den Spam-Ordner legen oder ablehnen? Dafür sind drei Verfahren zuständig: SPF, DKIM und DMARC. Erst DMARC legt fest, was mit Mails passiert, die durchfallen. Fehlt es oder steht es nur auf Beobachtung, bleibt Ihre Domain angreifbar.</p>
+
+<h2>Schritt 1: SPF-Eintrag prüfen</h2>
+<p>SPF ist ein TXT-Eintrag, der auflistet, welche Server für Ihre Domain senden dürfen. Rufen Sie ihn mit einem DNS-Abfragetool ab, etwa <code>nslookup -type=txt ihredomain.de</code>, oder nutzen Sie einen Online-Checker. Achten Sie auf diese Punkte:</p>
+<ul>
+<li>Es gibt genau einen Eintrag, der mit <code>v=spf1</code> beginnt. Mehrere Einträge führen zu Fehlern.</li>
+<li>Das Ende ist <code>-all</code> (hartes Ablehnen) oder <code>~all</code> (weiches Ablehnen). <code>+all</code> erlaubt jedem das Senden, <code>?all</code> trifft keine Aussage.</li>
+<li>Alle legitimen Versender sind enthalten, etwa Ihr Mailhoster, Newsletter-Tool oder Ihr Ticketsystem.</li>
+<li>Die Zahl der DNS-Abfragen durch <code>include</code>-Verweise bleibt im zulässigen Rahmen. Zu viele führen zu einem Fehler, den Empfänger als Fehlschlag werten können.</li>
+</ul>
+<p>Mehr Details dazu finden Sie im Beitrag <a href="https://www.email-checken.de/blog/spf-record-prufen-ihre-domain-vor-e-mail-spoofing-schutzen">SPF Record prüfen</a>.</p>
+
+<h2>Schritt 2: DKIM und DMARC kontrollieren</h2>
+<h3>DKIM</h3>
+<p>DKIM signiert ausgehende Mails kryptografisch. Der öffentliche Schlüssel liegt unter einem Selektor in der Form <code>selektor._domainkey.ihredomain.de</code>. Den Selektor erfahren Sie von Ihrem Mailanbieter oder aus dem Header einer eigenen Mail (Feld <code>DKIM-Signature</code>, Parameter <code>s=</code>). Prüfen Sie, ob der Schlüssel abrufbar ist und für jeden Versender, der in Ihrem Namen sendet, eine Signatur existiert.</p>
+<h3>DMARC</h3>
+<p>Der DMARC-Eintrag liegt als TXT unter <code>_dmarc.ihredomain.de</code>. Wichtig ist der Wert <code>p=</code>:</p>
+<ul>
+<li>Kein Eintrag: Empfänger haben keine Vorgabe von Ihnen.</li>
+<li><code>p=none</code>: Es wird nur beobachtet, gefälschte Mails werden nicht aufgrund Ihrer Vorgabe behandelt.</li>
+<li><code>p=quarantine</code>: Durchgefallene Mails sollen in Quarantäne bzw. Spam.</li>
+<li><code>p=reject</code>: Durchgefallene Mails sollen abgelehnt werden.</li>
+</ul>
+<p>Prüfen Sie außerdem, ob <code>rua=</code> eine Adresse für Berichte enthält. Ohne diese sehen Sie nicht, wer in Ihrem Namen sendet.</p>
+
+<h2>Schritt 3: Testmail mit gefälschtem Absender senden</h2>
+<p>Die Einträge zu lesen reicht nicht, denn Fehler zeigen sich erst im Zusammenspiel. Senden Sie deshalb eine Testmail, die Ihre Domain als Absender nutzt, aber nicht über Ihre regulären Server läuft.</p>
+<ul>
+<li>Verwenden Sie ausschließlich Ihre eigene Domain und eigene Empfängerpostfächer, etwa ein Konto bei einem großen Freemail-Anbieter und ein Firmenpostfach. Fälschen Sie niemals fremde Domains und senden Sie keine Testmails an Dritte.</li>
+<li>Versenden Sie über einen Server, der nicht in Ihrem SPF steht, zum Beispiel einen SMTP-Zugang eines anderen Anbieters oder ein Prüfwerkzeug, das das Absenderfeld frei setzen lässt.</li>
+<li>Setzen Sie als Absender (From) eine Adresse Ihrer Domain, etwa <code>test@ihredomain.de</code>.</li>
+</ul>
+<p>Ein bewusst durchgefallener Test ist erwünscht: Er zeigt, ob Ihr Schutz greift.</p>
+
+<h2>Schritt 4: Header und Fehlerbilder deuten</h2>
+<p>Öffnen Sie die Mail beim Empfänger und lassen Sie sich den vollständigen Header anzeigen. Suchen Sie das Feld <code>Authentication-Results</code>. Dort stehen die Ergebnisse:</p>
+<ul>
+<li><code>spf=fail</code> oder <code>softfail</code>: Der sendende Server ist nicht autorisiert. Das ist beim Fälschungstest das erwartete Ergebnis.</li>
+<li><code>dkim=none</code>: Die Mail trug keine Signatur. Auch das ist bei der Fälschung normal.</li>
+<li><code>dmarc=fail</code>: SPF und DKIM stimmten nicht mit der From-Domain überein (Alignment).</li>
+<li><code>dmarc=pass</code> trotz fremdem Server: Das wäre ein Warnsignal. Prüfen Sie, ob der Server doch in Ihrem SPF steht oder ein zu großzügiger <code>include</code> vorliegt.</li>
+</ul>
+<p>Entscheidend ist, was danach geschieht:</p>
+<ul>
+<li>Mail landet im Posteingang trotz <code>dmarc=fail</code>: Ihre Policy ist vermutlich <code>none</code> oder fehlt. Die Domain ist fälschbar.</li>
+<li>Mail landet im Spam: <code>quarantine</code> oder eine Filterentscheidung des Empfängers. Besser, aber nicht lückenlos.</li>
+<li>Mail wird abgewiesen oder kommt nicht an: <code>reject</code> greift. Beachten Sie, dass Empfänger eigene Filterregeln anwenden und sich nicht jeder Anbieter gleich verhält.</li>
+</ul>
+<p>Wiederholen Sie den Test mit mehreren Empfängern, weil Anbieter DMARC unterschiedlich umsetzen.</p>
+
+<h2>Gegenmaßnahmen: DMARC schrittweise auf p=reject bringen</h2>
+<p>Springen Sie nicht direkt auf <code>reject</code>, sonst riskieren Sie, dass legitime Mails von vergessenen Versendern abgelehnt werden. Bewährt hat sich dieser Ablauf:</p>
+<ol>
+<li>Setzen Sie <code>p=none</code> mit <code>rua=</code> und werten Sie die Berichte aus. Sie zeigen alle Quellen, die in Ihrem Namen senden.</li>
+<li>Tragen Sie jeden legitimen Versender in SPF ein und richten Sie DKIM mit Ihrer Domain ein.</li>
+<li>Wechseln Sie auf <code>p=quarantine</code>, gegebenenfalls zunächst nur für einen Teil der Mails über den Parameter <code>pct</code>.</li>
+<li>Wenn die Berichte sauber bleiben, setzen Sie <code>p=reject</code>.</li>
+<li>Wiederholen Sie danach den Spoofing-Test und prüfen Sie, ob die gefälschte Mail nun abgelehnt wird.</li>
+</ol>
+<p>Denken Sie auch an Subdomains und an Domains, von denen Sie nie mailen: Für sie lässt sich ein SPF mit <code>v=spf1 -all</code> und eine strenge DMARC-Policy setzen. Weitere Maßnahmen bündelt der Artikel <a href="https://www.email-checken.de/blog/e-mail-spoofing-verhindern-wirksame-schutzmassnahmen-fur-ihre-domain">E-Mail-Spoofing verhindern</a>.</p>
+
+<h2>Typische Stolperfallen</h2>
+<ul>
+<li>Neue Dienste wie CRM, Buchungstool oder Newsletter-Software senden später im Namen der Domain, ohne dass SPF/DKIM angepasst wurden.</li>
+<li>Weitergeleitete Mails brechen SPF häufig. DKIM hilft hier, weil die Signatur oft erhalten bleibt.</li>
+<li>Änderungen im DNS wirken erst nach Ablauf der Zwischenspeicherung. Testen Sie daher nicht sofort nach einer Änderung.</li>
+<li>Der Anzeigename lässt sich unabhängig von der Domain fälschen. DMARC schützt die Domain im From-Feld, nicht den sichtbaren Namen.</li>
+</ul>
+
+<h2>Fazit</h2>
+<p>Ein Domain Spoofing Test besteht aus Einträge prüfen, Testmail senden und Header lesen. Erst wenn eine gefälschte Mail Ihrer Domain beim Empfänger durchfällt und abgewiesen wird, ist die Lücke geschlossen. Ein verbindliches Ergebnis garantiert kein Test, weil Empfänger unterschiedlich filtern. Wiederholen Sie die Prüfung deshalb nach jeder DNS-Änderung und nach Einführung neuer Versanddienste. Für einen ergänzenden Blick auf den Transportschutz eingehender Mails lohnt sich außerdem ein <a href="https://www.email-checken.de/blog/mta-sts-test-so-erkennen-sie-ob-ihre-domain-eingehende-mails-wirklich-">MTA-STS Test</a>.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen</title>
+<meta name="description" content="DomainKeys Identified Mail (DKIM) einfach erklärt: Wie Signatur und Selector funktionieren, was im DNS steht und wie Sie die Einrichtung Ihrer Domain prüfen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/domainkeys-identified-mail-erklart-wie-ihre-domain-mails-signiert-und-">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen">
+<meta property="og:description" content="DomainKeys Identified Mail (DKIM) einfach erklärt: Wie Signatur und Selector funktionieren, was im DNS steht und wie Sie die Einrichtung Ihrer Domain prüfen.">
+<meta property="og:url" content="https://www.email-checken.de/blog/domainkeys-identified-mail-erklart-wie-ihre-domain-mails-signiert-und-">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b13a94a14f6b5.66575458.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b13a94a14f6b5.66575458.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen","description":"DomainKeys Identified Mail (DKIM) einfach erklärt: Wie Signatur und Selector funktionieren, was im DNS steht und wie Sie die Einrichtung Ihrer Domain prüfen.","inLanguage":"de","datePublished":"2026-12-05T06:03:55.641Z","dateModified":"2026-12-05T06:03:55.641Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/domainkeys-identified-mail-erklart-wie-ihre-domain-mails-signiert-und-"},"url":"https://www.email-checken.de/blog/domainkeys-identified-mail-erklart-wie-ihre-domain-mails-signiert-und-","image":"https://video.pan21.com/blog-images/img_6b13a94a14f6b5.66575458.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen","item":"https://www.email-checken.de/blog/domainkeys-identified-mail-erklart-wie-ihre-domain-mails-signiert-und-"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b13a94a14f6b5.66575458.jpg" alt="DomainKeys Identified Mail erklärt: Wie Ihre Domain Mails signiert und Sie das Ergebnis prüfen" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Wer eine eigene Domain für E-Mails nutzt, stößt früher oder später auf die Abkürzung DKIM. Dahinter steckt <strong>DomainKeys Identified Mail</strong>, ein Verfahren, mit dem ein sendender Mailserver jede ausgehende Nachricht kryptografisch signiert. Der empfangende Server kann damit feststellen, ob die Mail tatsächlich von einem berechtigten System der angegebenen Domain stammt und ob wichtige Teile unterwegs verändert wurden. Dieser Artikel erklärt die Funktionsweise und zeigt, wie Sie Ihre eigene Domain darauf prüfen.</p>
+
+<h2>Was DomainKeys Identified Mail leistet</h2>
+<p>Das normale E-Mail-Protokoll kennt von Haus aus keine Echtheitsprüfung. Der Absendername lässt sich beliebig eintragen, weshalb Phishing und gefälschte Absender so leicht möglich sind. DKIM schließt einen Teil dieser Lücke: Es hängt der Nachricht eine digitale Signatur an, die an die Domain des Absenders gebunden ist.</p>
+<p>Wichtig ist die Abgrenzung: DKIM sagt etwas über die <em>Domain</em> aus, die signiert hat, und über die Unverändertheit der signierten Teile. Es verschlüsselt den Inhalt nicht und garantiert nicht, dass eine Mail seriös ist. Auch ein Spammer kann seine eigene Domain korrekt signieren.</p>
+
+<h2>So funktioniert das Verfahren</h2>
+<h3>Privater und öffentlicher Schlüssel</h3>
+<p>DKIM arbeitet mit einem Schlüsselpaar. Der private Schlüssel liegt ausschließlich auf dem sendenden Mailsystem und erzeugt die Signatur. Der öffentliche Schlüssel wird im DNS Ihrer Domain als TXT-Eintrag veröffentlicht, sodass jeder Empfänger ihn abrufen kann.</p>
+<h3>Die Signatur im Mail-Header</h3>
+<p>Beim Versand berechnet der Server aus ausgewählten Headerfeldern und dem Nachrichtentext einen Prüfwert und signiert ihn. Das Ergebnis steht im Header unter „DKIM-Signature“. Darin finden sich unter anderem:</p>
+<ul>
+<li><strong>d=</strong> – die signierende Domain,</li>
+<li><strong>s=</strong> – der sogenannte Selector,</li>
+<li><strong>h=</strong> – die Liste der signierten Headerfelder,</li>
+<li><strong>b=</strong> – die eigentliche Signatur.</li>
+</ul>
+<h3>Selector und DNS-Abfrage</h3>
+<p>Der Selector bestimmt, wo der öffentliche Schlüssel im DNS liegt. Der Eintrag hat die Form <code>selector._domainkey.ihredomain.de</code>. Dank Selector können mehrere Schlüssel parallel existieren, etwa für unterschiedliche Versanddienste oder einen geplanten Schlüsselwechsel.</p>
+<h3>Die Prüfung beim Empfänger</h3>
+<p>Der empfangende Server liest Domain und Selector aus der Signatur, ruft den öffentlichen Schlüssel ab und vergleicht die Werte. Stimmen sie überein, gilt die Prüfung als bestanden. Wurde der signierte Inhalt verändert oder fehlt der Schlüssel, schlägt sie fehl.</p>
+
+<h2>DKIM, SPF und DMARC im Zusammenspiel</h2>
+<p>DKIM steht selten allein. SPF legt fest, welche Server für eine Domain senden dürfen; wie das funktioniert, erklärt der Beitrag <a href="https://www.email-checken.de/blog/was-ist-spf-der-wichtigste-schutz-fur-ihre-e-mail-domain">Was ist SPF? So schützt der Eintrag Ihre E-Mail-Domain</a>. Der Unterschied: SPF prüft die sendende Serveradresse, DKIM prüft eine Signatur, die auch bei Weiterleitungen oft erhalten bleibt. DMARC baut auf beiden auf und teilt Empfängern mit, wie sie mit Mails umgehen sollen, bei denen die Prüfungen nicht zur sichtbaren Absenderdomain passen.</p>
+<p>Ein tieferer technischer Einstieg findet sich im Artikel <a href="https://www.email-checken.de/blog/domainkeys-identified-mail-die-technische-grundlage-sicherer-e-mail-au">DomainKeys Identified Mail: Die technische Grundlage sicherer E-Mail-Authentifizierung verstehen</a>.</p>
+
+<h2>Warum die Einrichtung für Ihre Domain wichtig ist</h2>
+<p>Empfangende Anbieter bewerten Authentifizierung als ein Signal von mehreren, wenn sie entscheiden, ob eine Mail im Posteingang, im Spam-Ordner oder gar nicht landet. Fehlt eine Signatur, steigt das Risiko, dass legitime Nachrichten wie Rechnungen oder Newsletter aussortiert werden. Ob das im Einzelfall passiert, hängt von weiteren Faktoren ab, etwa Absenderruf und Inhalt. Zudem erschwert eine saubere Signatur es Dritten, Ihre Domain überzeugend zu fälschen, auch wenn sie allein keinen vollständigen Schutz bietet.</p>
+
+<h2>Ihre Domain auf DKIM prüfen</h2>
+<h3>Schritt 1: Selector herausfinden</h3>
+<p>Senden Sie eine Mail von Ihrer Domain an ein eigenes Postfach bei einem anderen Anbieter und öffnen Sie den Quelltext der Nachricht. Suchen Sie nach „DKIM-Signature“ und notieren Sie die Werte hinter <code>d=</code> und <code>s=</code>. Ihr Hoster oder Versanddienst nennt den Selector in der Regel auch in der Dokumentation.</p>
+<h3>Schritt 2: DNS-Eintrag kontrollieren</h3>
+<p>Fragen Sie den TXT-Eintrag unter <code>selector._domainkey.ihredomain.de</code> ab, etwa mit einem DNS-Abfragetool. Er sollte einen öffentlichen Schlüssel enthalten, erkennbar am Feld <code>p=</code>. Ist dieses Feld leer, wurde der Schlüssel zurückgezogen.</p>
+<h3>Schritt 3: Prüfergebnis im Header lesen</h3>
+<p>Im Header der empfangenen Mail steht meist ein Feld wie „Authentication-Results“ mit dem Vermerk <code>dkim=pass</code> oder <code>dkim=fail</code>. Prüfen Sie außerdem, ob die Domain in <code>d=</code> zu Ihrer sichtbaren Absenderadresse passt.</p>
+<h3>Schritt 4: Alle Versandquellen berücksichtigen</h3>
+<p>Newsletter-Tool, Shop-System, Rechnungsprogramm oder CRM versenden oft eigenständig in Ihrem Namen. Jede dieser Quellen braucht eine eigene Signatur beziehungsweise einen eigenen Selector. Testen Sie deshalb jeden Versandweg einzeln.</p>
+
+<h2>Typische Fehlerquellen</h2>
+<ul>
+<li><strong>Eintrag falsch kopiert:</strong> Zeilenumbrüche oder Anführungszeichen im langen Schlüsselwert führen zu ungültigen Einträgen.</li>
+<li><strong>Falscher Selector:</strong> Der Eintrag existiert, aber unter anderem Namen, als in der Signatur angegeben.</li>
+<li><strong>Signatur nicht aktiviert:</strong> Der Schlüssel steht im DNS, der Mailserver signiert aber nicht.</li>
+<li><strong>Veränderung unterwegs:</strong> Mailinglisten oder Gateways, die Betreff oder Text anpassen, können die Signatur ungültig machen.</li>
+<li><strong>Veraltete Schlüssel:</strong> Nach einem Anbieterwechsel bleiben alte Einträge bestehen oder neue fehlen.</li>
+</ul>
+<p>Zur Grundhygiene gehört außerdem, dass der Empfang selbst funktioniert. Wie Sie das kontrollieren, steht im Beitrag <a href="https://www.email-checken.de/blog/mx-record-prufen-fehlerfreier-e-mail-empfang-fur-ihre-domain">MX Record prüfen: Fehlerfreier E-Mail-Empfang für Ihre Domain</a>.</p>
+
+<h2>Fazit</h2>
+<p>DomainKeys Identified Mail verbindet Ihre Domain über eine Signatur mit jeder versendeten Nachricht und macht Manipulationen erkennbar. Die Technik ist unspektakulär, verlangt aber Sorgfalt bei Selector, DNS-Eintrag und Versandquellen. Prüfen Sie Ihre Domain deshalb nach jeder Änderung am Mailsystem und betrachten Sie DKIM gemeinsam mit SPF und DMARC als Teil eines Gesamtkonzepts.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

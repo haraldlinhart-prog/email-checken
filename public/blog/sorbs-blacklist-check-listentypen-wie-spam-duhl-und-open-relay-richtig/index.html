@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten</title>
+<meta name="description" content="SORBS Blacklist Check erklärt: So fragen Sie die IP ab, unterscheiden Spam, Dynamic IP (DUHL) und Open Relay und gehen beim Delisting sinnvoll vor.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/sorbs-blacklist-check-listentypen-wie-spam-duhl-und-open-relay-richtig">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten">
+<meta property="og:description" content="SORBS Blacklist Check erklärt: So fragen Sie die IP ab, unterscheiden Spam, Dynamic IP (DUHL) und Open Relay und gehen beim Delisting sinnvoll vor.">
+<meta property="og:url" content="https://www.email-checken.de/blog/sorbs-blacklist-check-listentypen-wie-spam-duhl-und-open-relay-richtig">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b164c95aaebb8.43357510.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b164c95aaebb8.43357510.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten","description":"SORBS Blacklist Check erklärt: So fragen Sie die IP ab, unterscheiden Spam, Dynamic IP (DUHL) und Open Relay und gehen beim Delisting sinnvoll vor.","inLanguage":"de","datePublished":"2026-12-07T06:05:12.927Z","dateModified":"2026-12-07T06:05:12.927Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/sorbs-blacklist-check-listentypen-wie-spam-duhl-und-open-relay-richtig"},"url":"https://www.email-checken.de/blog/sorbs-blacklist-check-listentypen-wie-spam-duhl-und-open-relay-richtig","image":"https://video.pan21.com/blog-images/img_6b164c95aaebb8.43357510.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten","item":"https://www.email-checken.de/blog/sorbs-blacklist-check-listentypen-wie-spam-duhl-und-open-relay-richtig"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b164c95aaebb8.43357510.jpg" alt="SORBS Blacklist Check: Listentypen wie Spam, DUHL und Open Relay richtig deuten" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Ihre Mails werden abgelehnt, und in der Fehlermeldung taucht „sorbs“ auf? Dann hilft ein gezielter SORBS Blacklist Check. SORBS ist eine DNS-basierte Sperrliste. Sie besteht aus mehreren Teillisten, und jede Teilliste hat eine andere Bedeutung. Wer nur „gelistet: ja/nein“ liest, verpasst den entscheidenden Hinweis auf die Ursache. Dieser Artikel zeigt die SORBS-spezifische Abfrage, die Deutung der Ergebnisse und den Weg zum Delisting.</p>
+
+<h2>Was SORBS ist und warum es Zustellprobleme auslöst</h2>
+<p>SORBS steht für „Spam and Open Relay Blocking System“. Empfangende Mailserver fragen per DNS ab, ob die IP-Adresse des Absenders in einer der SORBS-Zonen steht. Ist das der Fall, lehnen manche Server die Mail ab, andere bewerten sie nur als verdächtiger. Wie streng das geschieht, entscheidet der Betreiber des Empfangsservers selbst. Deshalb kommen Mails bei manchen Empfängern an und bei anderen nicht.</p>
+<p>Eine allgemeine Einführung in mehrere Listen finden Sie im Beitrag zum <a href="https://www.email-checken.de/blog/mail-server-blacklist-check-so-stellen-sie-sicher-dass-ihre-e-mails-an">Mail Server Blacklist Check</a>. Wie die Barracuda-Liste funktioniert, steht im Artikel zum <a href="https://www.email-checken.de/blog/barracuda-blacklist-check-warum-ihre-mails-plotzlich-abgewiesen-werden">Barracuda Blacklist Check</a>. Hier geht es nur um SORBS.</p>
+
+<h2>So führen Sie die SORBS-Abfrage durch</h2>
+<h3>1. Die sendende IP-Adresse bestimmen</h3>
+<p>Geprüft wird die IP-Adresse, von der Ihr Mailserver ausliefert, nicht Ihre Domain. Die IP steht in den Headern einer zurückgewiesenen oder zugestellten Mail (Received-Zeilen) oder in den Serverlogs. Bei Versand über einen Dienstleister ist es dessen IP.</p>
+<h3>2. Abfrage per Web-Tool oder DNS</h3>
+<p>Die Abfrage funktioniert wie bei jeder DNS-Blacklist: Die vier Blöcke der IPv4-Adresse werden umgekehrt und vor die Zone gesetzt. Für die IP 192.0.2.10 lautet der Eintrag etwa 10.2.0.192.dnsbl.sorbs.net. Antwortet der DNS-Server mit „nicht gefunden“ (NXDOMAIN), ist die IP dort nicht gelistet. Kommt eine Adresse im Bereich 127.0.0.x zurück, liegt eine Listung vor. Ein Online-Checker nimmt Ihnen diese Umrechnung ab und fragt oft gleich mehrere Listen ab.</p>
+<p>Wichtig: Prüfen Sie nicht nur die Sammelzone, sondern lassen Sie sich die einzelne Teilliste anzeigen. Der letzte Block des Rückgabewerts verrät, welcher Typ vorliegt. Die genaue Zuordnung der Codes sollten Sie in der aktuellen SORBS-Dokumentation nachlesen, da sich Zonen ändern können. Prüfen Sie dort auch, ob und in welchem Umfang der Dienst derzeit betrieben wird, denn der Betriebsstatus solcher Listen hat sich in der Vergangenheit verändert.</p>
+
+<h2>Ergebnisse lesen: Die SORBS-Listentypen</h2>
+<h3>Spam</h3>
+<p>Dieser Eintrag bedeutet, dass von der IP Spam beobachtet oder gemeldet wurde, zum Beispiel über Spamfallen. Mögliche Ursachen sind ein Newsletter an veraltete Adressen, ein gehackter Account oder ein Formular, das zum Mailversand missbraucht wird. Hier müssen Sie die Quelle des Versands finden.</p>
+<h3>Dynamic IP (DUHL)</h3>
+<p>DUHL bedeutet „Dynamic User and Host List“. Sie enthält IP-Bereiche, die als dynamisch vergebene Anschlussadressen gelten, etwa Privat- oder Einwahlanschlüsse. Der Eintrag sagt nicht, dass Sie Spam versendet haben. Er besagt, dass die Adresse nach Ansicht der Liste nicht für den direkten Mailversand an fremde Server vorgesehen ist. Typischer Fall: Ein Server läuft an einem normalen Internetanschluss und liefert direkt aus. Abhilfe schafft meist ein Versand über einen Smarthost oder Mailprovider mit fester, passend eingerichteter IP.</p>
+<h3>Open Relay und verwandte Einträge</h3>
+<p>Ein Open Relay ist ein Mailserver, der Mails von beliebigen Absendern an beliebige Empfänger weiterleitet. Das ist fast immer ein Konfigurationsfehler. Ähnlich gelagert sind Einträge für offene Proxys oder andere ausnutzbare Dienste auf dem Server. Hier hilft kein Antrag, bevor die Konfiguration geschlossen ist: Relay-Rechte einschränken, Authentifizierung für den Versand verlangen und offene Dienste abschalten.</p>
+
+<h2>Typische Ursachen einer SORBS-Listung</h2>
+<ul>
+<li><strong>Dynamischer IP-Bereich:</strong> Die IP gehört zu einem Pool, der als dynamisch eingestuft ist.</li>
+<li><strong>Kompromittierter Server oder Account:</strong> Schadsoftware, gestohlene Zugangsdaten oder eine unsichere Webanwendung versenden Spam.</li>
+<li><strong>Offenes Relay oder Proxy:</strong> Fehlkonfiguration, die Dritte ausnutzen.</li>
+<li><strong>Frühere Nutzer der IP:</strong> Bei neu übernommenen Adressen stammt der Eintrag manchmal nicht von Ihnen.</li>
+<li><strong>Schlechte Listenpflege:</strong> Versand an Adressen, die nie bestätigt wurden oder nicht mehr existieren.</li>
+</ul>
+
+<h2>Das SORBS-Delisting: Vorgehen Schritt für Schritt</h2>
+<ol>
+<li><strong>Ursache beseitigen:</strong> Logs prüfen, Passwörter ändern, Relay schließen, Schadsoftware entfernen. Ohne diesen Schritt droht eine erneute Listung.</li>
+<li><strong>Eintrag genau ansehen:</strong> Auf der SORBS-Webseite lässt sich zur IP nachsehen, welcher Eintrag besteht und welche Gründe oder Hinweise dazu vermerkt sind.</li>
+<li><strong>Delisting beantragen:</strong> SORBS hat ein eigenes Verfahren über seine Webseite. Schildern Sie sachlich, was die Ursache war und was Sie geändert haben. Welche Optionen gerade angeboten werden, entnehmen Sie der aktuellen Seite des Dienstes.</li>
+<li><strong>Erneut prüfen:</strong> Nach der Bearbeitung die Abfrage wiederholen. DNS-Caches können Antworten kurz verzögern.</li>
+</ol>
+<p>Ein Ergebnis kann niemand zusichern: Ob und wann ein Eintrag entfernt wird, entscheidet der Listenbetreiber. Bei DUHL-Einträgen ist ein Delisting für dynamische Bereiche teils gar nicht vorgesehen. Dann ist der Wechsel auf einen geeigneten Versandweg die tragfähigere Lösung.</p>
+
+<h2>Nach dem Delisting: Reputation absichern</h2>
+<p>Eine saubere Authentifizierung macht Ihre Mails für Empfänger glaubwürdiger. Prüfen Sie SPF, DKIM und DMARC; für DKIM hilft die <a href="https://www.email-checken.de/blog/dkim-check-praktische-anleitung-zur-uberprufung-ihrer-e-mail-authentif">Anleitung zum DKIM Check</a>. Achten Sie außerdem auf einen passenden Reverse-DNS-Eintrag Ihrer IP und überwachen Sie Bounces und Beschwerden. So erkennen Sie neue Probleme früher.</p>
+
+<h2>Fazit</h2>
+<p>Der SORBS Blacklist Check ist erst dann aussagekräftig, wenn Sie den Listentyp kennen: Spam verlangt Ursachenforschung beim Versand, DUHL meist einen anderen Versandweg, Open Relay eine korrigierte Serverkonfiguration. Erst danach lohnt der Delisting-Antrag, und auch dann entscheidet der Betreiber. Wer Ursache, Abfrage und Nachweis sauber dokumentiert, löst Zustellprobleme nachhaltiger.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

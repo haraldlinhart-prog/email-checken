@@ -16,6 +16,8 @@ export async function POST(req: Request) {
   if (hp) return Response.json({ ok: true })
   if (!name || !email || !message) return Response.json({ error: 'Pflichtfelder fehlen' }, { status: 400 })
   if (message.length > 4000) return Response.json({ error: 'Nachricht zu lang' }, { status: 400 })
+  // Werbe-Spam still verwerfen (Name ohne Buchstaben, Links, Spam-Domains)
+  if (isAdSpam(name, [subject, message, email].join(' '))) return Response.json({ ok: true })
 
   const { error } = await resend.emails.send({
     from: 'email-checken.de <noreply@email-checken.de>',
@@ -28,4 +30,15 @@ export async function POST(req: Request) {
   if (error) return Response.json({ error: 'Versand fehlgeschlagen' }, { status: 502 })
 
   return Response.json({ ok: true })
+}
+
+// Werbe-Spam über Kontaktformulare (z. B. "Tan-Through-Bikinis", Dez. 2026):
+// Name ohne einen einzigen Buchstaben (z. B. "999999999") oder ein Link im Text.
+// Funktionsdeklaration am Dateiende ist gehoistet und überall nutzbar.
+function isAdSpam(name: any, text: any): boolean {
+  const n = String(name || '').trim();
+  if (n && !/\p{L}/u.test(n)) return true;
+  const t = String(text || '').toLowerCase();
+  if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(store|shop|online|site|xyz|top|click|link)\b/.test(t)) return true;
+  return ['tanthroughswim.store', 'keemail.me'].some(d => t.includes(d));
 }

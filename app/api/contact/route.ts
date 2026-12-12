@@ -12,8 +12,10 @@ export async function POST(req: Request) {
   if (hits.length >= 3) return Response.json({ error: 'Rate limit' }, { status: 429 })
   ratemap.set(ip, [...hits, now])
 
-  const { name, email, subject, message, hp } = await req.json()
+  const { name, email, subject, message, hp, elapsed } = await req.json()
   if (hp) return Response.json({ ok: true })
+  // Verweildauer serverseitig: Bots, die direkt posten, senden kein elapsed
+  if (typeof elapsed !== 'number' || elapsed < 3000) return Response.json({ ok: true })
   if (!name || !email || !message) return Response.json({ error: 'Pflichtfelder fehlen' }, { status: 400 })
   if (message.length > 4000) return Response.json({ error: 'Nachricht zu lang' }, { status: 400 })
   // Werbe-Spam still verwerfen (Name ohne Buchstaben, Links, Spam-Domains)

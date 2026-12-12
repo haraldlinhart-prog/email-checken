@@ -51,6 +51,7 @@ export default function ContactForm({ lang = 'de' }: { lang?: 'de' | 'en' }) {
   const SUBJECTS = t.subjects
   const [form, setForm] = useState({ name: '', email: '', subject: SUBJECTS[0], message: '', hp: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
+  const [startedAt] = useState(() => Date.now())
 
   function set(k: string, v: string) { setForm(f => ({ ...f, [k]: v })) }
 
@@ -62,7 +63,7 @@ export default function ContactForm({ lang = 'de' }: { lang?: 'de' | 'en' }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, elapsed: Date.now() - startedAt }),
       })
       setStatus(res.ok ? 'ok' : 'err')
     } catch { setStatus('err') }

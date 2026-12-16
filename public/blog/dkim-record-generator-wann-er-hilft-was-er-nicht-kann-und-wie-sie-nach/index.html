@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen</title>
+<meta name="description" content="Ihr Check meldet „DKIM fehlt“? So nutzen Sie einen DKIM Record Generator richtig, was Selector und Schlüssel bedeuten und wie Sie den Eintrag sauber im DNS veröffentlichen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/dkim-record-generator-wann-er-hilft-was-er-nicht-kann-und-wie-sie-nach">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen">
+<meta property="og:description" content="Ihr Check meldet „DKIM fehlt“? So nutzen Sie einen DKIM Record Generator richtig, was Selector und Schlüssel bedeuten und wie Sie den Eintrag sauber im DNS veröffentlichen.">
+<meta property="og:url" content="https://www.email-checken.de/blog/dkim-record-generator-wann-er-hilft-was-er-nicht-kann-und-wie-sie-nach">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b222a5d3cc481.75779358.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b222a5d3cc481.75779358.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen","description":"Ihr Check meldet „DKIM fehlt“? So nutzen Sie einen DKIM Record Generator richtig, was Selector und Schlüssel bedeuten und wie Sie den Eintrag sauber im DNS veröffentlichen.","inLanguage":"de","datePublished":"2026-12-16T06:06:23.005Z","dateModified":"2026-12-16T06:06:23.005Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/dkim-record-generator-wann-er-hilft-was-er-nicht-kann-und-wie-sie-nach"},"url":"https://www.email-checken.de/blog/dkim-record-generator-wann-er-hilft-was-er-nicht-kann-und-wie-sie-nach","image":"https://video.pan21.com/blog-images/img_6b222a5d3cc481.75779358.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen","item":"https://www.email-checken.de/blog/dkim-record-generator-wann-er-hilft-was-er-nicht-kann-und-wie-sie-nach"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<h1>DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen</h1>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b222a5d3cc481.75779358.jpg" alt="DKIM Record Generator: Wann er hilft, was er nicht kann und wie Sie nach dem Check weitermachen" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Der E-Mail-Check zeigt „DKIM nicht gefunden“, und nun suchen Sie nach einem DKIM Record Generator. Verständlich, doch hier steckt ein verbreitetes Missverständnis: Ein DKIM-Eintrag lässt sich nicht beliebig „erfinden“. Er gehört zu einem Schlüsselpaar, und die Signatur muss von dem System erzeugt werden, das Ihre Mails tatsächlich versendet. Dieser Artikel erklärt, was ein Generator leisten kann und wie Sie von der Fehlermeldung zu einer funktionierenden Signatur kommen.</p>
+
+<h2>Was ein DKIM-Eintrag eigentlich ist</h2>
+<p>DKIM signiert ausgehende Nachrichten kryptografisch. Der Versender hält einen privaten Schlüssel geheim und signiert damit bestimmte Teile der Mail. Der passende öffentliche Schlüssel steht als TXT-Eintrag im DNS Ihrer Domain. Der Empfänger liest ihn aus und prüft, ob die Signatur stimmt. Eine Einführung finden Sie in unserem Beitrag <a href="https://www.email-checken.de/blog/was-ist-dkim-e-mail-authentifizierung-einfach-erklart">Was ist DKIM? E-Mail-Authentifizierung einfach erklärt</a>.</p>
+<p>Der Eintrag liegt unter einem Namen nach dem Schema <code>selector._domainkey.ihredomain.de</code>. Der Selector ist eine frei wählbare Bezeichnung, die es erlaubt, mehrere Schlüssel parallel zu betreiben, etwa für verschiedene Versanddienste.</p>
+
+<h2>Was ein DKIM Record Generator tut</h2>
+<p>Ein Generator nimmt Ihnen meist zwei Dinge ab:</p>
+<ul>
+<li>Er erzeugt ein Schlüsselpaar (privat und öffentlich).</li>
+<li>Er formatiert den öffentlichen Teil als fertigen TXT-Wert, typischerweise mit den Angaben <code>v=DKIM1</code>, <code>k=rsa</code> und <code>p=</code> gefolgt vom Schlüssel.</li>
+</ul>
+<p>Das ist praktisch, wenn Sie einen eigenen Mailserver betreiben und die Signatur selbst einrichten. Wichtig: Den privaten Schlüssel müssen Sie sicher aufbewahren und in Ihrer Mailserver-Software hinterlegen. Ein Online-Tool, das Ihren privaten Schlüssel im Browser oder auf fremden Servern erzeugt, sollten Sie mit Vorsicht behandeln. Bei sicherheitsrelevanten Domains ist es meist besser, den Schlüssel lokal zu erzeugen, zum Beispiel mit OpenSSL oder dem Werkzeug Ihrer Mailserver-Software.</p>
+
+<h2>Wann Sie keinen Generator brauchen</h2>
+<p>Nutzen Sie einen Dienst wie Microsoft 365, Google Workspace, einen Hoster oder einen Newsletter-Anbieter, erzeugt dieser den Schlüssel selbst. Sie bekommen dann im Admin-Bereich fertige Werte, meist einen CNAME- oder TXT-Eintrag, den Sie nur noch ins DNS übernehmen. Ein selbst generierter Schlüssel würde hier nichts nützen, weil der Anbieter mit seinem eigenen privaten Schlüssel signiert. Die Faustregel: Der Eintrag im DNS muss zum Schlüssel des signierenden Systems passen.</p>
+
+<h2>Schritt für Schritt: vom fehlenden DKIM zum Eintrag</h2>
+<h3>1. Versandquellen klären</h3>
+<p>Listen Sie auf, welche Systeme in Ihrem Namen Mails senden: Mailserver, Büro-Suite, Newsletter-Tool, Shop, CRM. Jedes System braucht in der Regel eine eigene DKIM-Konfiguration.</p>
+<h3>2. Schlüssel erzeugen oder beim Anbieter abrufen</h3>
+<p>Bei eigenem Server erzeugen Sie das Schlüsselpaar selbst, sonst holen Sie die Werte aus dem Anbieter-Portal. Bei der Schlüssellänge gilt: Längere Schlüssel sind sicherer, manche DNS-Oberflächen haben aber Probleme mit sehr langen TXT-Werten. Prüfen Sie, was Ihr Anbieter unterstützt.</p>
+<h3>3. Eintrag im DNS anlegen</h3>
+<p>Legen Sie einen TXT-Eintrag mit dem Host <code>selector._domainkey</code> an. Viele Oberflächen ergänzen Ihre Domain automatisch; tragen Sie sie dann nicht doppelt ein. Lange Werte müssen teils in mehrere Zeichenketten geteilt werden, was manche Oberflächen selbst erledigen.</p>
+<h3>4. Signierung aktivieren</h3>
+<p>Der DNS-Eintrag allein signiert noch nichts. Im Mailsystem muss DKIM eingeschaltet und der passende Selector eingestellt sein.</p>
+<h3>5. Prüfen</h3>
+<p>DNS-Änderungen brauchen eine Weile, bis sie überall sichtbar sind. Senden Sie danach eine Testmail an ein Postfach, dessen Header Sie einsehen können, und achten Sie auf das Ergebnis der DKIM-Prüfung. Alternativ fragen Sie den Eintrag mit einem Check-Tool oder per <code>dig TXT selector._domainkey.ihredomain.de</code> ab.</p>
+
+<h2>Typische Fehler</h2>
+<ul>
+<li><strong>Falscher Selector:</strong> Der DNS-Name passt nicht zu dem, was das Mailsystem in die Signatur schreibt.</li>
+<li><strong>Beschädigter Schlüssel:</strong> Leerzeichen, Zeilenumbrüche oder abgeschnittene Zeichen beim Kopieren machen den Eintrag ungültig.</li>
+<li><strong>Doppelte Domain im Host:</strong> Aus <code>selector._domainkey.ihredomain.de.ihredomain.de</code> wird ein nicht auffindbarer Name.</li>
+<li><strong>Mehrere TXT-Einträge am selben Namen:</strong> Das führt zu uneindeutigen Ergebnissen.</li>
+<li><strong>Signatur nicht aktiviert:</strong> Der Eintrag existiert, aber das System signiert nicht.</li>
+<li><strong>Weitergeleitete oder veränderte Mails:</strong> Wird der signierte Inhalt unterwegs verändert, schlägt die Prüfung fehl. Das ist kein Fehler im Eintrag.</li>
+</ul>
+
+<h2>DKIM ist nur ein Baustein</h2>
+<p>DKIM wirkt am besten zusammen mit SPF und DMARC. DMARC legt fest, wie Empfänger mit Mails umgehen sollen, die die Prüfungen nicht bestehen, und verlangt dafür eine Übereinstimmung der Domains. Wie Sie diesen Eintrag aufbauen, lesen Sie im Beitrag <a href="https://www.email-checken.de/blog/dmarc-record-generator-authentifizierung-ihrer-e-mail-domain-in-wenige">DMARC Record Generator</a>. Auch die Serverseite zählt: Ob Ihre sendende IP sauber aufgelöst wird, erfahren Sie unter <a href="https://www.email-checken.de/blog/ptr-record-prufen-so-verbessern-sie-die-zustellrate-ihrer-e-mails">PTR Record prüfen</a>. Eine vollständige Authentifizierung ist eine gute Grundlage, garantiert aber keine Zustellung im Posteingang.</p>
+
+<h2>Schlüsselpflege nicht vergessen</h2>
+<p>Planen Sie ein, den Schlüssel gelegentlich zu erneuern, etwa bei Personalwechsel oder Verdacht auf Kompromittierung. Dank der Selector-Technik können Sie einen neuen Schlüssel parallel einrichten, bevor Sie den alten entfernen.</p>
+
+<h2>Fazit</h2>
+<p>Ein DKIM Record Generator ist hilfreich, wenn Sie selbst für Schlüssel und Mailserver zuständig sind. In allen anderen Fällen liefert Ihr Versanddienst die passenden DNS-Werte. Entscheidend ist, dass Selector, öffentlicher Schlüssel und aktivierte Signatur zusammenpassen. Prüfen Sie nach jeder Änderung erneut mit einem Check, ob DKIM jetzt erkannt wird.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

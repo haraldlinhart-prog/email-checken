@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import '../globals.css'
 import { SITE } from '../components/i18n'
 
+import Pan21Counter from '../Pan21Counter';
 // Defaults for English pages. Every page sets its own canonical/hreflang.
 export const metadata: Metadata = {
   title: 'Email Security Check: Test SPF, DKIM & DMARC | email-checken.de',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 export default function EnglishRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<Pan21Counter /></body>
     </html>
   )
 }

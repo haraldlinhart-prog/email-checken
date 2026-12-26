@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen</title>
+<meta name="description" content="Mail Server Test Schritt für Schritt: Ports 25/587/993, MX, SPF, DKIM, DMARC, Reverse-DNS, Blacklists und SMTP-Login prüfen und die Ergebnisse richtig deuten.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.email-checken.de/blog/mail-server-test-in-sieben-schritten-ports-dns-eintrage-reputation-und">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen">
+<meta property="og:description" content="Mail Server Test Schritt für Schritt: Ports 25/587/993, MX, SPF, DKIM, DMARC, Reverse-DNS, Blacklists und SMTP-Login prüfen und die Ergebnisse richtig deuten.">
+<meta property="og:url" content="https://www.email-checken.de/blog/mail-server-test-in-sieben-schritten-ports-dns-eintrage-reputation-und">
+<meta property="og:site_name" content="email-checken.de">
+<meta property="og:image" content="https://video.pan21.com/blog-images/img_6b2f58cb7dcdb0.22978915.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://video.pan21.com/blog-images/img_6b2f58cb7dcdb0.22978915.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen","description":"Mail Server Test Schritt für Schritt: Ports 25/587/993, MX, SPF, DKIM, DMARC, Reverse-DNS, Blacklists und SMTP-Login prüfen und die Ergebnisse richtig deuten.","inLanguage":"de","datePublished":"2026-12-26T06:04:02.142Z","dateModified":"2026-12-26T06:04:02.142Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.email-checken.de/blog/mail-server-test-in-sieben-schritten-ports-dns-eintrage-reputation-und"},"url":"https://www.email-checken.de/blog/mail-server-test-in-sieben-schritten-ports-dns-eintrage-reputation-und","image":"https://video.pan21.com/blog-images/img_6b2f58cb7dcdb0.22978915.jpg","author":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"},"publisher":{"@type":"Organization","name":"email-checken.de","url":"https://www.email-checken.de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen","itemListElement":[{"@type":"ListItem","position":1,"name":"email-checken.de","item":"https://www.email-checken.de/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.email-checken.de/blog"},{"@type":"ListItem","position":3,"name":"Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen","item":"https://www.email-checken.de/blog/mail-server-test-in-sieben-schritten-ports-dns-eintrage-reputation-und"}]}</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; margin-top: 2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+  p { margin: 1rem 0; }
+  a.back { display: inline-block; margin-bottom: 24px; color: #666; text-decoration: none; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="back" href="https://www.email-checken.de/">&larr; Zurück zu email-checken.de</a>
+<figure style="margin:0 0 1.5rem;"><img src="https://video.pan21.com/blog-images/img_6b2f58cb7dcdb0.22978915.jpg" alt="Mail Server Test in sieben Schritten: Ports, DNS-Einträge, Reputation und Login sauber prüfen" style="width:100%;height:auto;border-radius:8px;" loading="lazy"><figcaption style="font-size:0.78rem;color:#8a9a94;margin-top:0.4rem;">Bild: Pixabay</figcaption></figure>
+<p>Wer „Mail Server Test“ sucht, meint oft etwas anderes als einen Lasttest oder Hardware-Check: Es geht darum, ob ein Mailserver erreichbar ist, korrekt eingerichtet wurde und seine Mails auch beim Empfänger ankommen. Dieser Artikel führt Sie in einer festen Reihenfolge durch die Prüfung. Zu jedem Schritt erfahren Sie, womit Sie testen und was das Ergebnis bedeutet.</p>
+
+<h2>Vorbereitung: Was Sie wissen sollten</h2>
+<p>Notieren Sie sich vorab den Domainnamen, den Hostnamen des Mailservers (zum Beispiel mail.beispiel.de) und seine öffentliche IP-Adresse. Für die Tests genügen ein Terminal (Linux, macOS, Windows PowerShell) mit den Werkzeugen <code>dig</code> oder <code>nslookup</code>, <code>openssl</code> und <code>telnet</code> bzw. <code>nc</code>, dazu ein paar Webdienste. Testen Sie möglichst von einem Rechner außerhalb Ihres Firmennetzes, denn manche Anschlüsse blockieren ausgehende Mailports.</p>
+
+<h2>Schritt 1: Erreichbarkeit der Ports prüfen</h2>
+<p>Drei Ports sind im Alltag besonders wichtig:</p>
+<ul>
+<li><strong>Port 25:</strong> Mailtransport zwischen Servern. Eingehende Mails von fremden Servern kommen hier an.</li>
+<li><strong>Port 587:</strong> Mailversand durch Ihre Nutzer (Submission), üblicherweise mit STARTTLS und Anmeldung.</li>
+<li><strong>Port 993:</strong> IMAP über verschlüsselte Verbindung zum Abruf der Postfächer.</li>
+</ul>
+<p>Ein schneller Test: <code>nc -vz mail.beispiel.de 587</code>. Meldet das Tool „succeeded“, ist der Port offen. „Connection refused“ heißt, dass dort kein Dienst lauscht oder eine Firewall aktiv ablehnt; ein Timeout deutet eher auf eine Filterung hin. Beachten Sie: Viele Internetanbieter sperren ausgehend Port 25 für Privatkunden. Ein Fehlschlag von zu Hause sagt deshalb nicht zwingend, dass der Server selbst das Problem ist.</p>
+
+<h3>Banner und Verschlüsselung ansehen</h3>
+<p>Mit <code>openssl s_client -starttls smtp -connect mail.beispiel.de:587</code> sehen Sie das Zertifikat. Prüfen Sie, ob der Name zum Hostnamen passt und das Zertifikat nicht abgelaufen ist. Für IMAP nutzen Sie <code>openssl s_client -connect mail.beispiel.de:993</code>. Ein Namensfehler führt in Mailprogrammen meist zu Warnungen.</p>
+
+<h2>Schritt 2: MX-Einträge kontrollieren</h2>
+<p>Der MX-Eintrag sagt anderen Servern, wohin Mails für Ihre Domain gehen. Abfrage: <code>dig MX beispiel.de +short</code>. Sie erhalten Priorität und Hostnamen. Die niedrigere Zahl wird zuerst versucht. Achten Sie darauf, dass der Hostname auf eine A- oder AAAA-Adresse zeigt und nicht auf einen CNAME. Fehlt der MX-Eintrag, versuchen manche Server die Zustellung an die A-Adresse der Domain, verlassen sollten Sie sich darauf nicht. Zeigt der MX auf einen alten Anbieter, landen Mails dort statt bei Ihnen.</p>
+
+<h2>Schritt 3: SPF, DKIM und DMARC prüfen</h2>
+<h3>SPF</h3>
+<p><code>dig TXT beispiel.de +short</code> zeigt den Eintrag, der mit <code>v=spf1</code> beginnt. Er listet, welche Server für die Domain senden dürfen. Typische Fehler: mehrere SPF-Einträge (nur einer ist zulässig), zu viele Abfragen über <code>include</code> (die Grenze liegt bei zehn DNS-Abfragen) oder ein fehlender Versender wie der Newsletter-Dienst. Das Ende „-all“ lehnt Fremde strikt ab, „~all“ markiert sie weicher.</p>
+<h3>DKIM</h3>
+<p>DKIM signiert ausgehende Mails. Der öffentliche Schlüssel liegt unter <code>selector._domainkey.beispiel.de</code>. Den Selector finden Sie im Header einer eigenen Testmail im Feld <code>DKIM-Signature</code> (<code>s=</code>). Abfrage: <code>dig TXT selector._domainkey.beispiel.de +short</code>. Kommt nichts zurück, stimmt entweder der Selector nicht oder der Schlüssel wurde nicht veröffentlicht.</p>
+<h3>DMARC</h3>
+<p>Der Eintrag liegt unter <code>_dmarc.beispiel.de</code>. Wichtig ist die Richtlinie <code>p=</code>: „none“ beobachtet nur, „quarantine“ und „reject“ greifen ein. DMARC wirkt nur, wenn SPF oder DKIM bestehen und die Domain zur sichtbaren Absenderadresse passt. Starten Sie mit „none“ und werten Sie Berichte aus, bevor Sie verschärfen.</p>
+
+<h2>Schritt 4: Reverse-DNS (PTR) testen</h2>
+<p><code>dig -x 203.0.113.10 +short</code> liefert den Namen, der zur IP des Mailservers gehört. Er sollte ein sinnvoller Hostname sein und idealerweise wieder auf dieselbe IP auflösen (Forward-Confirmed rDNS). Zudem sollte der HELO/EHLO-Name Ihres Servers dazu passen. Fehlt der PTR-Eintrag oder zeigt er auf einen generischen Provider-Namen, lehnen manche Empfänger Mails ab oder stufen sie als verdächtig ein. Den PTR setzt nicht Ihr Domain-DNS, sondern der Anbieter der IP-Adresse.</p>
+
+<h2>Schritt 5: Blacklist-Prüfung</h2>
+<p>Prüfen Sie die IP des Mailservers bei Abfragediensten, die mehrere Sperrlisten gleichzeitig abfragen, zum Beispiel MXToolbox oder Hetrix. Eine Listung erklärt oft plötzliche Ablehnungen mit Fehlermeldungen wie „550 blocked“. Lesen Sie die Begründung der jeweiligen Liste: Manchmal ist nur ein dynamischer IP-Bereich gelistet, manchmal liegt ein kompromittiertes Konto vor. Beheben Sie zuerst die Ursache, bevor Sie eine Entfernung beantragen. Hintergründe finden Sie im Beitrag zum <a href="https://www.email-checken.de/blog/mail-server-blacklist-check-so-stellen-sie-sicher-dass-ihre-e-mails-an">Mail Server Blacklist Check</a>; wer regelmäßig kontrollieren will, liest <a href="https://www.email-checken.de/blog/dnsbl-check-warum-e-mail-betreiber-regelmassig-ihre-server-reputation-">warum die Server-Reputation im Blick bleiben sollte</a>.</p>
+
+<h2>Schritt 6: SMTP-Login-Test</h2>
+<p>Jetzt prüfen Sie, ob sich ein Nutzer anmelden und senden kann. Mit <code>openssl s_client -starttls smtp -connect mail.beispiel.de:587</code> öffnen Sie die Sitzung und tippen <code>EHLO test</code>. In der Antwort sollte <code>AUTH</code> mit Verfahren wie PLAIN oder LOGIN erscheinen, bei Port 587 erst nach STARTTLS. Zugangsdaten werden Base64-kodiert übergeben; erzeugen Sie sie mit <code>printf '\0user\0passwort' | base64</code> und senden <code>AUTH PLAIN …</code>. Typische Antworten:</p>
+<ul>
+<li><strong>235:</strong> Anmeldung erfolgreich.</li>
+<li><strong>535:</strong> Benutzername oder Passwort falsch bzw. Authentifizierung nicht erlaubt.</li>
+<li><strong>530/554 mit Hinweis auf TLS:</strong> Verschlüsselung wird vorausgesetzt.</li>
+</ul>
+<p>Geben Sie Passwörter nicht auf fremden Webseiten ein und verwenden Sie für Tests am besten ein eigenes Testkonto. Mehr zur Konfiguration finden Sie im Beitrag <a href="https://www.email-checken.de/blog/mail-server-test-funktionalitat-und-konfiguration-ihres-smtp-servers-g">Mail Server Test: Funktionalität und Konfiguration Ihres SMTP-Servers</a>.</p>
+
+<h2>Schritt 7: Praxistest mit echter Mail</h2>
+<p>Senden Sie eine Mail an ein externes Postfach und öffnen Sie den Quelltext. Im Header <code>Authentication-Results</code> sehen Sie, ob SPF, DKIM und DMARC „pass“ ergeben haben. Testdienste wie mail-tester.com bewerten eine Testmail zusätzlich. Solche Punktwerte sind Anhaltspunkte, keine Garantie für die Zustellung.</p>
+
+<h2>Ergebnisse deuten: Eine kleine Orientierung</h2>
+<ul>
+<li>Port offen, aber Login scheitert: Zugangsdaten, Authentifizierungsverfahren oder fehlendes STARTTLS prüfen.</li>
+<li>Mails gehen raus, landen aber im Spam: SPF/DKIM/DMARC, PTR und Blacklists durchgehen.</li>
+<li>Eingehende Mails fehlen: MX-Eintrag, Port 25 und Firewall prüfen.</li>
+<li>Zertifikatswarnung: Hostname im Zertifikat und Ablaufdatum kontrollieren.</li>
+</ul>
+
+<h2>Fazit</h2>
+<p>Ein Mail Server Test ist keine einzelne Messung, sondern eine Kette kleiner Prüfungen: Erreichbarkeit, DNS, Authentifizierung, Reputation und Login. Arbeiten Sie sie der Reihe nach ab, notieren Sie die Ergebnisse und wiederholen Sie den Test nach jeder Änderung an DNS oder Serverkonfiguration. So grenzen Sie Fehler gezielt ein, statt zu raten.</p>
+<p style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #eee"><a href="https://www.email-checken.de/blog">Weitere Artikel &rarr;</a></p>
+<footer style="margin-top:2rem;font-size:0.85rem;color:#666"><a href="https://www.email-checken.de/datenschutz">Datenschutz</a></footer>
+</body>
+</html>
